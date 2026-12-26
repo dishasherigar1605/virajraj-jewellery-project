@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vijayraj Gems & Jewellery - Database Schema & Tables</title>
+  <style>
+    :root {
+      --primary: #b38e44;
+      --primary-dark: #8c6a28;
+      --bg: #0f1117;
+      --card-bg: #1a1d27;
+      --card-border: #2b3042;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --table-header: #212638;
+      --table-row-alt: #161923;
+      --table-hover: #262c3e;
+      --badge-pk: #ef4444;
+      --badge-fk: #3b82f6;
+      --badge-uq: #10b981;
+      --badge-idx: #8b5cf6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 30px 20px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      margin-bottom: 30px;
+      border-bottom: 2px solid var(--card-border);
+      padding-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      color: #f1f5f9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 4px;
+    }
+
+    .btn-print {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+    .btn-print:hover {
+      background: var(--primary-dark);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      margin-bottom: 35px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+    }
+
+    .card-header {
+      padding: 16px 22px;
+      background: rgba(255,255,255,0.03);
+      border-bottom: 1px solid var(--card-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .table-container {
+      overflow-x: auto;
+      width: 100%;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background-color: var(--table-header);
+      color: #f8fafc;
+      font-weight: 600;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--card-border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 10px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      color: #cbd5e1;
+    }
+
+    tr:nth-child(even) td {
+      background-color: var(--table-row-alt);
+    }
+
+    tr:hover td {
+      background-color: var(--table-hover);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .badge-pk { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.4); }
+    .badge-fk { background: rgba(59, 130, 246, 0.2); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4); }
+    .badge-uq { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); }
+    .badge-idx { background: rgba(139, 92, 246, 0.2); color: #a78bfa; border: 1px solid rgba(139, 92, 246, 0.4); }
+
+    .code-pill {
+      font-family: Consolas, "Courier New", monospace;
+      background: rgba(255,255,255,0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+      color: #38bdf8;
+    }
+
+    .check-tag {
+      color: #fb923c;
+      font-family: Consolas, monospace;
+      font-size: 0.8rem;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        color: #000;
+        padding: 0;
+      }
+      .card {
+        border: 1px solid #ccc;
+        box-shadow: none;
+        page-break-inside: avoid;
+        margin-bottom: 25px;
+      }
+      th {
+        background: #eee;
+        color: #000;
+      }
+      td {
+        color: #000;
+      }
+      tr:nth-child(even) td {
+        background: #f9f9f9;
+      }
+      .btn-print {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <div>
+      <h1>💎 Vijayraj Gems & Jewellery Management System</h1>
+      <div class="subtitle">Complete Database Tables & Schema Dictionary | Database: <code>vijayraj_jewellery</code> (MySQL 8.0+ / InnoDB)</div>
+    </div>
+    <button class="btn-print" onclick="window.print()">🖨️ Print / Save PDF</button>
+  </header>
+
+  <!-- TABLE 1: USERS -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">👤 Table: <code>users</code></div>
+        <div class="card-subtitle">Staff, managers, and admin logins with access roles</div>
+      </div>
+      <div><strong>50 rows</strong></div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Column Name</th>
+            <th>Data Type</th>
+            <th>Nullable</th>
+            <th>Default</th>
+            <th>Keys / Indexes</th>
+            <th>Description & Constraints</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="code-pill">id</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td><em>AUTO_INCREMENT</em></td>
+            <td><span class="badge badge-pk">PRIMARY KEY</span></td>
+            <td>Unique auto-incrementing user ID</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">full_name</span></td>
+            <td>VARCHAR(100)</td>
+            <td>No</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Employee full name</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">username</span></td>
+            <td>VARCHAR(50)</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-uq">UNIQUE</span></td>
+            <td>Login account name</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">password_hash</span></td>
+            <td>VARCHAR(255)</td>
+            <td>No</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Hashed user password string</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">role</span></td>
+            <td>ENUM('admin','manager','staff')</td>
+            <td>No</td>
+            <td>'staff'</td>
+            <td><span class="badge badge-idx">INDEX</span></td>
+            <td>Access permission category</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">phone</span></td>
+            <td>VARCHAR(15)</td>
+            <td>Yes</td>
+            <td>NULL</td>
+            <td>—</td>
+            <td>Staff phone contact</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">email</span></td>
+            <td>VARCHAR(100)</td>
+            <td>Yes</td>
+            <td>NULL</td>
+            <td>—</td>
+            <td>Work/personal email</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">salary</span></td>
+            <td>DECIMAL(12,2)</td>
+            <td>Yes</td>
+            <td>0.00</td>
+            <td>—</td>
+            <td>Monthly employee salary (₹)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">joined_date</span></td>
+            <td>DATE</td>
+            <td>Yes</td>
+            <td>CURRENT_DATE</td>
+            <td>—</td>
+            <td>Hire / start date</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">is_active</span></td>
+            <td>TINYINT(1)</td>
+            <td>No</td>
+            <td>1</td>
+            <td><span class="badge badge-idx">INDEX</span></td>
+            <td>Account status (1 = Active, 0 = Inactive)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TABLE 2: PRODUCTS -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">💍 Table: <code>products</code></div>
+        <div class="card-subtitle">Master jewellery and gem inventory tracking weights, purity, prices and stock</div>
+      </div>
+      <div><strong>50 rows</strong></div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Column Name</th>
+            <th>Data Type</th>
+            <th>Nullable</th>
+            <th>Default</th>
+            <th>Keys / Indexes</th>
+            <th>Description & Constraints</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="code-pill">id</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td><em>AUTO_INCREMENT</em></td>
+            <td><span class="badge badge-pk">PRIMARY KEY</span></td>
+            <td>Product primary key</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">product_code</span></td>
+            <td>VARCHAR(20)</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-uq">UNIQUE</span></td>
+            <td>Unique SKU identifier (e.g., P101)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">name</span></td>
+            <td>VARCHAR(150)</td>
+            <td>No</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Product display name</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">category</span></td>
+            <td>ENUM('Gold','Silver','Diamond','Platinum','Gems')</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-idx">INDEX</span></td>
+            <td>Jewellery type category</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">purity</span></td>
+            <td>VARCHAR(20)</td>
+            <td>Yes</td>
+            <td>NULL</td>
+            <td>—</td>
+            <td>Purity grade (22K, 18K, 925, VVS1)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">weight_grams</span></td>
+            <td>DECIMAL(10,3)</td>
+            <td>Yes</td>
+            <td>0.000</td>
+            <td>—</td>
+            <td>Gross item weight in grams</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">making_charge</span></td>
+            <td>DECIMAL(12,2)</td>
+            <td>Yes</td>
+            <td>0.00</td>
+            <td>—</td>
+            <td>Artisan / making charges (₹)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">price</span></td>
+            <td>DECIMAL(14,2)</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="check-tag">CHECK (price >= 0)</span></td>
+            <td>Retail selling price (₹)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">stock_qty</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td>0</td>
+            <td><span class="badge badge-idx">INDEX</span> <span class="check-tag">CHECK (>=0)</span></td>
+            <td>Units in current store inventory</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">reorder_level</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td>5</td>
+            <td><span class="check-tag">CHECK (>=0)</span></td>
+            <td>Stock threshold alert trigger</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">design_code</span></td>
+            <td>VARCHAR(30)</td>
+            <td>Yes</td>
+            <td>NULL</td>
+            <td>—</td>
+            <td>Catalog design code (e.g. GR-001)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">description</span></td>
+            <td>TEXT</td>
+            <td>Yes</td>
+            <td>NULL</td>
+            <td>—</td>
+            <td>Item specs, craftsmanship notes</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TABLE 3: CUSTOMERS -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">👥 Table: <code>customers</code></div>
+        <div class="card-subtitle">Customer profiles, addresses, and loyalty point rewards</div>
+      </div>
+      <div><strong>50 rows</strong></div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Column Name</th>
+            <th>Data Type</th>
+            <th>Nullable</th>
+            <th>Default</th>
+            <th>Keys / Indexes</th>
+            <th>Description & Constraints</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="code-pill">id</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td><em>AUTO_INCREMENT</em></td>
+            <td><span class="badge badge-pk">PRIMARY KEY</span></td>
+            <td>Unique customer record ID</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">customer_code</span></td>
+            <td>VARCHAR(20)</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-uq">UNIQUE</span></td>
+            <td>Membership ID (e.g. C01, C02)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">name</span></td>
+            <td>VARCHAR(100)</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-idx">INDEX</span></td>
+            <td>Customer full name</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">phone</span></td>
+            <td>VARCHAR(15)</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-uq">UNIQUE</span></td>
+            <td>Primary 10-digit mobile number</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">email</span></td>
+            <td>VARCHAR(100)</td>
+            <td>Yes</td>
+            <td>NULL</td>
+            <td>—</td>
+            <td>Email address</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">address</span></td>
+            <td>TEXT</td>
+            <td>Yes</td>
+            <td>NULL</td>
+            <td>—</td>
+            <td>Residential / billing address</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">city</span></td>
+            <td>VARCHAR(50)</td>
+            <td>Yes</td>
+            <td>NULL</td>
+            <td><span class="badge badge-idx">INDEX</span></td>
+            <td>City / town</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">loyalty_points</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td>0</td>
+            <td><span class="check-tag">CHECK (>=0)</span></td>
+            <td>Store reward points (1 pt / ₹1,000)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">created_at</span></td>
+            <td>DATETIME</td>
+            <td>Yes</td>
+            <td>CURRENT_TIMESTAMP</td>
+            <td>—</td>
+            <td>Registration timestamp</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TABLE 4: INVOICES -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">🧾 Table: <code>invoices</code></div>
+        <div class="card-subtitle">Sales billing records, discount calculations, 3% GST, and payment instruments</div>
+      </div>
+      <div><strong>55+ rows</strong></div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Column Name</th>
+            <th>Data Type</th>
+            <th>Nullable</th>
+            <th>Default</th>
+            <th>Keys / Indexes</th>
+            <th>Description & Constraints</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="code-pill">id</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td><em>AUTO_INCREMENT</em></td>
+            <td><span class="badge badge-pk">PRIMARY KEY</span></td>
+            <td>Invoice transaction ID</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">invoice_no</span></td>
+            <td>VARCHAR(30)</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-uq">UNIQUE</span></td>
+            <td>Bill number (e.g., INV-20260401-0001)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">customer_id</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-fk">FOREIGN KEY</span> <span class="badge badge-idx">INDEX</span></td>
+            <td>References <code>customers(id)</code></td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">user_id</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-fk">FOREIGN KEY</span></td>
+            <td>References <code>users(id)</code></td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">invoice_date</span></td>
+            <td>DATETIME</td>
+            <td>Yes</td>
+            <td>CURRENT_TIMESTAMP</td>
+            <td><span class="badge badge-idx">INDEX</span></td>
+            <td>Date & time of sale</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">subtotal</span></td>
+            <td>DECIMAL(14,2)</td>
+            <td>No</td>
+            <td>0.00</td>
+            <td>—</td>
+            <td>Sum of item totals before discount (₹)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">discount_percent</span></td>
+            <td>DECIMAL(5,2)</td>
+            <td>No</td>
+            <td>0.00</td>
+            <td><span class="check-tag">CHECK (0 to 100)</span></td>
+            <td>Promo discount percentage applied</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">gst_percent</span></td>
+            <td>DECIMAL(5,2)</td>
+            <td>No</td>
+            <td>3.00</td>
+            <td><span class="check-tag">CHECK (>=0)</span></td>
+            <td>Statutory jewellery GST (3.00%)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">gst_amount</span></td>
+            <td>DECIMAL(14,2)</td>
+            <td>No</td>
+            <td>0.00</td>
+            <td>—</td>
+            <td>Monetary GST total (₹)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">grand_total</span></td>
+            <td>DECIMAL(14,2)</td>
+            <td>No</td>
+            <td>0.00</td>
+            <td>—</td>
+            <td>Final total payable amount (₹)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">payment_mode</span></td>
+            <td>ENUM('Cash','Card','UPI')</td>
+            <td>No</td>
+            <td>'Cash'</td>
+            <td>—</td>
+            <td>Payment settlement method</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TABLE 5: INVOICE ITEMS -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">📦 Table: <code>invoice_items</code></div>
+        <div class="card-subtitle">Detailed product item rows inside each invoice bill</div>
+      </div>
+      <div><strong>100+ rows</strong></div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Column Name</th>
+            <th>Data Type</th>
+            <th>Nullable</th>
+            <th>Default</th>
+            <th>Keys / Indexes</th>
+            <th>Description & Constraints</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="code-pill">id</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td><em>AUTO_INCREMENT</em></td>
+            <td><span class="badge badge-pk">PRIMARY KEY</span></td>
+            <td>Row item ID</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">invoice_id</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-fk">FK (CASCADE)</span> <span class="badge badge-idx">INDEX</span></td>
+            <td>References <code>invoices(id)</code></td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">product_id</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-fk">FK (RESTRICT)</span> <span class="badge badge-idx">INDEX</span></td>
+            <td>References <code>products(id)</code></td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">quantity</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td>1</td>
+            <td><span class="check-tag">CHECK (>0)</span></td>
+            <td>Quantity sold</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">unit_price</span></td>
+            <td>DECIMAL(14,2)</td>
+            <td>No</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Unit price at transaction time (₹)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">line_total</span></td>
+            <td>DECIMAL(14,2)</td>
+            <td>No</td>
+            <td>—</td>
+            <td>—</td>
+            <td>Line total = <code>quantity * unit_price</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- TABLE 6: METAL RATES -->
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <div class="card-title">⚖️ Table: <code>metal_rates</code></div>
+        <div class="card-subtitle">Daily market spot rates per gram for Gold (24K/22K), Silver, and Platinum</div>
+      </div>
+      <div><strong>55+ rows</strong></div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Column Name</th>
+            <th>Data Type</th>
+            <th>Nullable</th>
+            <th>Default</th>
+            <th>Keys / Indexes</th>
+            <th>Description & Constraints</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="code-pill">id</span></td>
+            <td>INT</td>
+            <td>No</td>
+            <td><em>AUTO_INCREMENT</em></td>
+            <td><span class="badge badge-pk">PRIMARY KEY</span></td>
+            <td>Rate record ID</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">rate_date</span></td>
+            <td>DATE</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-idx">INDEX</span></td>
+            <td>Market calendar date</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">metal</span></td>
+            <td>VARCHAR(30)</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="badge badge-uq">UQ (with date)</span></td>
+            <td>Precious metal (e.g. Gold 24K, Silver)</td>
+          </tr>
+          <tr>
+            <td><span class="code-pill">rate_per_gram</span></td>
+            <td>DECIMAL(12,2)</td>
+            <td>No</td>
+            <td>—</td>
+            <td><span class="check-tag">CHECK (>0)</span></td>
+            <td>Daily benchmark rate per gram (₹)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RELATIONSHIPS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">🔗 Foreign Key Relationships</div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Source Table (Child)</th>
+            <th>Foreign Key Column</th>
+            <th>Target Table (Parent)</th>
+            <th>Referenced Column</th>
+            <th>On Delete</th>
+            <th>On Update</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>invoices</code></td>
+            <td><code>customer_id</code></td>
+            <td><code>customers</code></td>
+            <td><code>id</code></td>
+            <td><code>RESTRICT</code></td>
+            <td><code>RESTRICT</code></td>
+          </tr>
+          <tr>
+            <td><code>invoices</code></td>
+            <td><code>user_id</code></td>
+            <td><code>users</code></td>
+            <td><code>id</code></td>
+            <td><code>RESTRICT</code></td>
+            <td><code>RESTRICT</code></td>
+          </tr>
+          <tr>
+            <td><code>invoice_items</code></td>
+            <td><code>invoice_id</code></td>
+            <td><code>invoices</code></td>
+            <td><code>id</code></td>
+            <td><code>CASCADE</code></td>
+            <td><code>RESTRICT</code></td>
+          </tr>
+          <tr>
+            <td><code>invoice_items</code></td>
+            <td><code>product_id</code></td>
+            <td><code>products</code></td>
+            <td><code>id</code></td>
+            <td><code>RESTRICT</code></td>
+            <td><code>RESTRICT</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- VIEWS -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-title">👁️ Database Views</div>
+    </div>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>View Name</th>
+            <th>Underlying Tables</th>
+            <th>Purpose / Usage</th>
+            <th>Columns</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>v_low_stock</code></td>
+            <td><code>products</code></td>
+            <td>Products where <code>stock_qty &lt;= reorder_level</code></td>
+            <td><code>id, product_code, name, category, stock_qty, reorder_level</code></td>
+          </tr>
+          <tr>
+            <td><code>v_daily_sales</code></td>
+            <td><code>invoices</code></td>
+            <td>Daily summary of invoices and turnover</td>
+            <td><code>sale_date, total_invoices, total_revenue</code></td>
+          </tr>
+          <tr>
+            <td><code>v_monthly_sales</code></td>
+            <td><code>invoices</code></td>
+            <td>Monthly revenue totals and bill counts</td>
+            <td><code>sale_year, sale_month, month_label, total_invoices, total_revenue</code></td>
+          </tr>
+          <tr>
+            <td><code>v_top_products</code></td>
+            <td><code>invoice_items, products</code></td>
+            <td>Best-selling items sorted by volume</td>
+            <td><code>id, product_code, name, category, total_qty_sold, total_revenue</code></td>
+          </tr>
+          <tr>
+            <td><code>v_sales_by_category</code></td>
+            <td><code>invoice_items, products, invoices</code></td>
+            <td>Sales and revenue grouped by jewellery category</td>
+            <td><code>category, total_invoices, total_qty_sold, total_revenue</code></td>
+          </tr>
+          <tr>
+            <td><code>v_sales_by_payment_mode</code></td>
+            <td><code>invoices</code></td>
+            <td>Payment method split (Cash vs UPI vs Card)</td>
+            <td><code>payment_mode, total_invoices, total_revenue</code></td>
+          </tr>
+          <tr>
+            <td><code>v_customer_purchase_history</code></td>
+            <td><code>customers, invoices</code></td>
+            <td>Complete purchase records per customer</td>
+            <td><code>customer_id, customer_code, customer_name, phone, loyalty_points, invoice_no, invoice_date, grand_total, payment_mode</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
