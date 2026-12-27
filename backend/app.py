@@ -338,6 +338,11 @@ def favicon():
     return Response(diamond_svg, mimetype='image/svg+xml')
 
 
+@app.route('/health')
+def health():
+    return jsonify({'status': 'ok'}), 200
+
+
 @app.route('/')
 def home():
     """

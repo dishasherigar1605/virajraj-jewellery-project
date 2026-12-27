@@ -153,6 +153,24 @@ Open **http://127.0.0.1:5001** in your browser.
 
 ---
 
+## Public Deployment
+
+GitHub Pages cannot run this application because it requires Python, Flask, and MySQL.
+Use a Python web host such as Render and a separately hosted MySQL database.
+
+1. Push this repository to GitHub.
+2. In Render, choose **New > Blueprint** and select the repository.
+3. Set `SECRET_KEY`, `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, and `DB_NAME`
+   in the Render environment settings.
+4. Apply `Database/schema.sql`, `Database/seed.sql`, `sql/migration_ecommerce.sql`,
+   and `sql/seed_ecommerce.sql` to the hosted MySQL database.
+5. Deploy the service and open the public URL shown in the Render dashboard.
+
+The included `render.yaml` starts the app with Gunicorn. The health endpoint is
+available at `/health`.
+
+---
+
 ## 🔐 Demo Accounts
 
 > Demo accounts may vary depending on the database seed used.
